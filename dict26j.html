@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202c49">
+  <meta name="description" content="A personal Christmas greeting for Dict 26j.">
+  <title>A Christmas wish for you</title>
+  <style>
+    :root{color-scheme:light;--forest:#12352d;--forest-light:#1d4a3e;--cream:#fffaf0;--gold:#d8b56d;--ink:#24352e;--muted:#6d776f}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:#17332f}
+    body{--scene-one:#17332f;--scene-two:#275246;--scene-three:#102723;--scene-glow:rgba(218,190,130,.22);--sparkle:rgba(255,244,211,.7);min-height:100vh;margin:0;display:grid;place-items:center;padding:28px 18px;color:var(--ink);position:relative;isolation:isolate;background:transparent;font-family:"Segoe UI","Helvetica Neue",sans-serif}
+    body::before,body::after{position:fixed;inset:-20%;z-index:-1;content:"";pointer-events:none}
+    body::before{background:radial-gradient(ellipse at 24% 24%,var(--scene-glow),transparent 34%),radial-gradient(ellipse at 78% 72%,var(--scene-glow),transparent 36%),linear-gradient(135deg,var(--scene-one),var(--scene-two),var(--scene-three),var(--scene-one));background-size:auto,auto,300% 300%;animation:aurora-drift 24s ease-in-out infinite alternate}
+    body::after{inset:-10%;opacity:.38;background-image:radial-gradient(circle,var(--sparkle) 1px,transparent 1.8px),radial-gradient(circle,var(--sparkle) 1.2px,transparent 2px);background-position:0 0,85px 65px;background-size:180px 180px,245px 245px;animation:sparkle-drift 36s linear infinite}
+    body[data-theme="romance"]{--scene-one:#32182e;--scene-two:#8b3e59;--scene-three:#4a243c;--scene-glow:rgba(255,173,189,.32);--sparkle:rgba(255,224,197,.9)}
+    body[data-theme="baby"]{--scene-one:#173b59;--scene-two:#65a7b7;--scene-three:#b9d9d2;--scene-glow:rgba(255,241,205,.48);--sparkle:rgba(255,255,255,.95)}
+    body[data-theme="friends"]{--scene-one:#123b42;--scene-two:#247c72;--scene-three:#275164;--scene-glow:rgba(242,205,132,.34);--sparkle:rgba(255,239,194,.9)}
+    body[data-theme="college"]{--scene-one:#202c49;--scene-two:#53637a;--scene-three:#704b3c;--scene-glow:rgba(232,190,123,.34);--sparkle:rgba(255,224,168,.9)}
+    .card{width:min(100%,510px);padding:clamp(30px,7vw,56px);position:relative;z-index:1;overflow:hidden;border:1px solid rgba(216,181,109,.55);border-radius:22px;background:var(--cream);box-shadow:0 24px 80px rgba(0,0,0,.28);text-align:center}
+    .card::before,.card::after{position:absolute;width:160px;height:160px;border:1px solid rgba(216,181,109,.22);border-radius:50%;content:"";pointer-events:none}
+    .card::before{top:-112px;left:-112px}.card::after{right:-112px;bottom:-112px}
+    .ornament{margin:0 0 12px;color:#a17d37;font-size:28px;line-height:1}
+    .eyebrow{margin:0;color:var(--forest-light);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    h1{margin:12px 0 10px;color:var(--forest);font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,8vw,46px);font-weight:400;letter-spacing:-.035em;line-height:1.08}
+    .intro{max-width:340px;margin:0 auto 28px;color:var(--muted);font-size:15px;line-height:1.7}
+    form{text-align:left}
+    label{display:block;margin-bottom:8px;color:var(--ink);font-size:13px;font-weight:600}
+    input{width:100%;min-height:50px;padding:0 15px;border:1px solid #d7d9d0;border-radius:9px;outline:none;background:#fffefa;color:var(--ink);font:inherit;font-size:16px;transition:border-color .18s ease,box-shadow .18s ease}
+    input:focus{border-color:var(--forest-light);box-shadow:0 0 0 3px rgba(29,74,62,.13)}
+    button{width:100%;min-height:50px;margin-top:13px;border:0;border-radius:9px;background:var(--forest);color:white;cursor:pointer;font:inherit;font-size:15px;font-weight:600;transition:background .18s ease,transform .18s ease}
+    button:hover{background:var(--forest-light)}button:active{transform:translateY(1px)}
+    button:focus-visible,.text-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .hint,.error{min-height:20px;margin:10px 0 0;font-size:12px;line-height:1.5}.hint{color:var(--muted)}.error{color:#a33232}
+    .greeting{margin-top:25px;padding-top:24px;border-top:1px solid #e8e3d8;animation:appear .35s ease-out both}
+    .greeting h2{margin:0 0 15px;color:var(--forest);font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:400}
+    .greeting p{margin:0;color:#46544c;font-size:15px;line-height:1.8;text-align:left}
+    .signoff{margin-top:17px!important;color:var(--forest)!important;font-family:Georgia,"Times New Roman",serif;font-size:18px!important;font-style:italic}
+    .text-button{width:auto;min-height:auto;margin-top:18px;padding:6px 10px;background:transparent;color:var(--forest-light);font-size:13px}
+    .text-button:hover{background:rgba(29,74,62,.07)}[hidden]{display:none!important}
+    @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes aurora-drift{from{background-position:center,center,0% 50%}to{background-position:center,center,100% 50%}}
+    @keyframes sparkle-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5%,4%,0)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="welcome"><p class="ornament" aria-hidden="true">✦</p><p class="eyebrow">A little note for the holidays</p><h1>Merry Christmas</h1><p class="intro">I saved a Christmas wish just for you. Enter your name below to open it.</p></div>
+    <form id="name-form">
+      <label for="name">Your name (as shared)</label>
+      <input id="name" name="name" type="password" autocomplete="off" placeholder="Enter your name exactly as shared" required maxlength="60" aria-describedby="name-hint name-error">
+      <button type="submit">Open your Christmas wish</button>
+      <p id="name-hint" class="hint">Enter the name as shared. Capitalization does not matter.</p>
+      <p id="name-error" class="error" role="alert" aria-live="polite"></p>
+    </form>
+    <section id="greeting" class="greeting" aria-live="polite" hidden>
+      <h2 id="greeting-title"></h2><p id="greeting-message"></p><p class="signoff"></p>
+      <button id="close-greeting" class="text-button" type="button">Close this message</button>
+    </section>
+  </main>
+  <script>
+    const recipient={key:"dict 26j",name:"Dict 26j",theme:"college",message:"Merry Christmas, Dict 26j! Thinking back to college, I’m reminded how good it was to have you as a classmate. The lessons, conversations, and memories we shared made those days all the more special. I hope Christmas brings you happiness and the New Year brings fresh opportunities, success, and many good things in 2027.",signoff:"Warm wishes for the year ahead."};
+    const form=document.querySelector("#name-form"),nameInput=document.querySelector("#name"),error=document.querySelector("#name-error"),welcome=document.querySelector("#welcome"),greeting=document.querySelector("#greeting");
+    form.addEventListener("submit",event=>{event.preventDefault();const key=nameInput.value.trim().normalize("NFC").toLowerCase();if(key!==recipient.key){error.textContent="That name doesn't match this greeting. Check the spelling and try again.";nameInput.focus();return}error.textContent="";document.body.dataset.theme=recipient.theme;document.querySelector("#greeting-title").textContent=`Merry Christmas, ${recipient.name}!`;document.querySelector("#greeting-message").textContent=recipient.message;greeting.querySelector(".signoff").textContent=recipient.signoff;welcome.hidden=true;greeting.hidden=false;form.hidden=true});
+    document.querySelector("#close-greeting").addEventListener("click",()=>{greeting.hidden=true;form.hidden=false;welcome.hidden=false;delete document.body.dataset.theme;nameInput.value="";nameInput.focus()});
+  </script>
+</body>
+</html>
