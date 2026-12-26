@@ -45,7 +45,7 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
-<body>
+<body data-theme="college">
   <main class="card">
     <div id="welcome"><p class="ornament" aria-hidden="true">✦</p><p class="eyebrow">A little note for the holidays</p><h1>Merry Christmas</h1><p class="intro">I saved a Christmas wish just for you. Enter your name below to open it.</p></div>
     <form id="name-form">
@@ -64,7 +64,7 @@
     const recipient={key:"dict26j",name:"Dict26j",theme:"college",message:"Merry Christmas, Dict 26j! Thinking back to college, I’m reminded how good it was to have you as a classmate. The lessons, conversations, and memories we shared made those days all the more special. I hope Christmas brings you happiness and the New Year brings fresh opportunities, success, and many good things in 2027.",signoff:"Warm wishes for the year ahead."};
     const form=document.querySelector("#name-form"),nameInput=document.querySelector("#name"),error=document.querySelector("#name-error"),welcome=document.querySelector("#welcome"),greeting=document.querySelector("#greeting");
     form.addEventListener("submit",event=>{event.preventDefault();const key=nameInput.value.trim().normalize("NFC").toLowerCase();if(key!==recipient.key){error.textContent="That name doesn't match this greeting. Check the spelling and try again.";nameInput.focus();return}error.textContent="";document.body.dataset.theme=recipient.theme;document.querySelector("#greeting-title").textContent=`Merry Christmas, ${recipient.name}!`;document.querySelector("#greeting-message").textContent=recipient.message;greeting.querySelector(".signoff").textContent=recipient.signoff;welcome.hidden=true;greeting.hidden=false;form.hidden=true});
-    document.querySelector("#close-greeting").addEventListener("click",()=>{greeting.hidden=true;form.hidden=false;welcome.hidden=false;delete document.body.dataset.theme;nameInput.value="";nameInput.focus()});
+    document.querySelector("#close-greeting").addEventListener("click",()=>{greeting.hidden=true;form.hidden=false;welcome.hidden=false;document.body.dataset.theme=recipient.theme;nameInput.value="";nameInput.focus()});
   </script>
 </body>
 </html>
