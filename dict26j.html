@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#202c49">
+  <meta name="theme-color" content="#111a30">
   <meta name="description" content="A personal Christmas greeting for Dict 26j.">
   <title>A Christmas wish for you</title>
   <style>
@@ -44,9 +44,20 @@
     @keyframes sparkle-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5%,4%,0)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
+  <link rel="stylesheet" href="themes.css">
 </head>
 <body data-theme="college">
   <main class="card">
+  <div class="scene-art" aria-hidden="true">
+    <svg viewBox="0 0 180 100" role="presentation">
+      <path d="M31 43 90 17l59 26H31z" fill="#d9bd7a"/><path d="M40 45h100v40H40z" fill="#586783" stroke="#d9bd7a" stroke-width="2"/>
+      <path d="M34 86h112M28 91h124" stroke="#d9bd7a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M53 48v36m18-36v36m18-36v36m18-36v36m18-36v36" stroke="#d8d7cf" stroke-width="5"/>
+      <path d="M48 44h84" stroke="#f1e6c8" stroke-width="3"/>
+      <g fill="#f2d28f"><circle class="campus-window" cx="53" cy="60" r="2"/><circle class="campus-window" cx="71" cy="70" r="2"/><circle class="campus-window" cx="89" cy="59" r="2"/><circle class="campus-window" cx="107" cy="70" r="2"/><circle class="campus-window" cx="127" cy="60" r="2"/></g>
+      <g fill="#f4d995"><path class="friend-spark" d="m24 22 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="friend-spark" d="m151 18 1.5 4.5L157 24l-4.5 1.5L151 30l-1.5-4.5L145 24l4.5-1.5z"/></g>
+    </svg>
+  </div>
     <div id="welcome"><p class="ornament" aria-hidden="true">✦</p><p class="eyebrow">A little note for the holidays</p><h1>Merry Christmas</h1><p class="intro">I saved a Christmas wish just for you. Enter your name below to open it.</p></div>
     <form id="name-form">
       <label for="name">Your name (as shared)</label>
@@ -59,6 +70,7 @@
       <h2 id="greeting-title"></h2><p id="greeting-message"></p><p class="signoff"></p>
       <button id="close-greeting" class="text-button" type="button">Close this message</button>
     </section>
+    <p class="watermark" aria-hidden="true">samuel opicho</p>
   </main>
   <script>
     const recipient={key:"dict26j",name:"Dict26j",theme:"college",message:"Merry Christmas, Dict 26j! Thinking back to college, I’m reminded how good it was to have you as a classmate. The lessons, conversations, and memories we shared made those days all the more special. I hope Christmas brings you happiness and the New Year brings fresh opportunities, success, and many good things in 2027.",signoff:"Warm wishes for the year ahead."};

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#32182e">
+  <meta name="theme-color" content="#24111f">
   <meta name="description" content="A personal Christmas greeting for Dorry.">
   <title>A Christmas wish for you</title>
   <style>
@@ -44,9 +44,19 @@
     @keyframes sparkle-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5%,4%,0)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
+  <link rel="stylesheet" href="themes.css">
 </head>
 <body data-theme="romance">
   <main class="card">
+  <div class="scene-art" aria-hidden="true">
+    <svg viewBox="0 0 180 100" role="presentation">
+      <path class="heart-glow" d="M90 79 43 37C24 19 51 4 69 20l21 20 21-20c18-16 45-1 26 17z" fill="#bb6178" stroke="#f4c1c9" stroke-width="2"/>
+      <path d="M90 71 51 36c-12-11 3-20 14-10l25 24 25-24c11-10 26-1 14 10z" fill="#dc8b99"/>
+      <path d="M47 75c-6-12-5-22 4-30m82 30c6-12 5-22-4-30m-38 8v27" fill="none" stroke="#9dbb91" stroke-width="2" stroke-linecap="round"/>
+      <path d="M48 53c-12 1-16 9-17 18 9-1 16-6 17-18zm84 0c12 1 16 9 17 18-9-1-16-6-17-18z" fill="#61836e"/>
+      <g fill="#ffe0ac"><path class="heart-spark" d="m27 27 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="heart-spark" d="m151 31 1.5 4.5L157 37l-4.5 1.5L151 43l-1.5-4.5L145 37l4.5-1.5z"/></g>
+    </svg>
+  </div>
     <div id="welcome"><p class="ornament" aria-hidden="true">✦</p><p class="eyebrow">HEY!</p><h1>Merry Christmas</h1><p class="intro">I saved a Christmas wish just for you.</p></div>
     <form id="name-form">
       <label for="name">Your name </label>
@@ -59,6 +69,7 @@
       <h2 id="greeting-title"></h2><p id="greeting-message"></p><p class="signoff"></p>
       <button id="close-greeting" class="text-button" type="button">Close </button>
     </section>
+    <p class="watermark" aria-hidden="true">Arodas</p>
   </main>
   <script>
     const recipient={key:"dorry",name:"Dorry",theme:"romance",message:"My love, sharing Christmas with you is one of the greatest gifts in my life. You make ordinary days feel special, and I'm so grateful for every laugh, hug, and memory we share. As we welcome 2027, I hope it brings us even more reasons to love, dream, and make beautiful memories together. i hope tutamalizia 'ARODAS BEATS' WOTE. Merry Christmas and Happy New Year, my heart.",signoff:"Will always Cherish and Value you😘"};

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123b42">
+  <meta name="theme-color" content="#0d292a">
   <meta name="description" content="A personal Christmas greeting for Anthony.">
   <title>A Christmas wish for you</title>
   <style>
@@ -44,9 +44,20 @@
     @keyframes sparkle-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5%,4%,0)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
+  <link rel="stylesheet" href="themes.css">
 </head>
 <body data-theme="friends">
   <main class="card">
+  <div class="scene-art" aria-hidden="true">
+    <svg viewBox="0 0 180 100" role="presentation">
+      <path d="M13 69c22-29 39-26 59-7m95 9c-19-28-37-24-54-8" fill="none" stroke="#a9d5c4" stroke-width="3" stroke-linecap="round"/>
+      <path d="M28 63l-8-12m20 8 2-15m104 17 8-13m-20 9-2-15" fill="none" stroke="#a9d5c4" stroke-width="2" stroke-linecap="round"/>
+      <rect x="62" y="48" width="28" height="32" rx="4" fill="#b75f50"/><path d="M58 48h36v9H58zm12 0c-12-12 5-17 8 0m0 0c3-17 20-12 8 0" fill="#e8c47a"/>
+      <rect x="93" y="58" width="24" height="24" rx="4" fill="#346d60"/><path d="M90 58h30v7H90zm12 0c-9-9 4-14 6 0m0 0c2-14 15-9 6 0" fill="#dfbd76"/>
+      <g fill="#f4d995"><path class="friend-spark" d="m48 24 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="friend-spark" d="m133 20 1.5 4.5L139 26l-4.5 1.5L133 32l-1.5-4.5L127 26l4.5-1.5z"/></g>
+      <circle cx="25" cy="82" r="2" fill="#f3d990"/><circle cx="153" cy="80" r="2" fill="#f3d990"/>
+    </svg>
+  </div>
     <div id="welcome"><p class="ornament" aria-hidden="true">✦</p><p class="eyebrow">A little note for the holidays</p><h1>Merry Christmas</h1><p class="intro">I saved a Christmas wish just for you. Enter your name below to open it.</p></div>
     <form id="name-form">
       <label for="name">Your name (as shared)</label>
@@ -59,6 +70,7 @@
       <h2 id="greeting-title"></h2><p id="greeting-message"></p><p class="signoff"></p>
       <button id="close-greeting" class="text-button" type="button">Close this message</button>
     </section>
+    <p class="watermark" aria-hidden="true">Opicho</p>
   </main>
   <script>
     const recipient={key:"anthony",name:"Anthony",theme:"friends",message:"Merry Christmas, Anthony! I’m grateful for your friendship and all the good times we’ve shared. I hope the holidays bring you plenty of laughs, a chance to relax, and time with the people you care about. Wishing you a happy New Year filled with good health, new opportunities, and more great memories in 2027.",signoff:"Cheers to a great year ahead!"};
