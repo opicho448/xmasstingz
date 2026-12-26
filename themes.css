@@ -4,6 +4,7 @@ body::before,body::after{position:fixed;inset:-18%;z-index:-1;content:"";pointer
 body::before{background:radial-gradient(ellipse at 18% 18%,var(--scene-glow),transparent 32%),radial-gradient(ellipse at 82% 76%,var(--scene-glow),transparent 35%),linear-gradient(135deg,var(--scene-one),var(--scene-two),var(--scene-three),var(--scene-one));background-size:auto,auto,300% 300%;animation:aurora-drift 28s ease-in-out infinite alternate}
 body::after{inset:-10%;opacity:.27;background-image:radial-gradient(circle,var(--sparkle) 1px,transparent 1.7px),radial-gradient(circle,var(--sparkle) 1.2px,transparent 2px);background-position:0 0,85px 65px;background-size:180px 180px,245px 245px;animation:snow-drift 34s linear infinite}
 body[data-theme="romance"]{--scene-one:#24111f;--scene-two:#632d46;--scene-three:#30162d;--scene-glow:rgba(255,171,190,.3);--sparkle:rgba(255,226,215,.92);--cream:rgba(61,25,44,.82);--forest:#fff5f6;--forest-light:#ffc0cd;--ink:#fff3f5;--muted:#e9cbd5;--gold:#ffd3a3;--button:#a84464;--button-hover:#c25c79;--edge:rgba(255,197,209,.42);--rule:rgba(255,222,226,.22)}
+body[data-theme="almost"]{--scene-one:#162522;--scene-two:#493345;--scene-three:#203c3a;--scene-glow:rgba(240,174,185,.28);--sparkle:rgba(255,226,215,.9);--cream:rgba(28,44,42,.87);--forest:#fff6f2;--forest-light:#efbfc7;--ink:#f8f0ed;--muted:#decfd0;--gold:#f1d5a2;--button:#8a5968;--button-hover:#a46b7b;--edge:rgba(255,211,211,.4);--rule:rgba(255,228,226,.22)}
 body[data-theme="baby"]{--scene-one:#0b1a2b;--scene-two:#28536b;--scene-three:#133449;--scene-glow:rgba(188,227,242,.3);--sparkle:rgba(255,255,255,.94);--cream:rgba(13,43,60,.82);--forest:#f3fbff;--forest-light:#bce7f2;--ink:#f2fbff;--muted:#c8e1e9;--gold:#ffe5a6;--button:#267492;--button-hover:#3288a5;--edge:rgba(202,237,247,.45);--rule:rgba(218,242,249,.23)}
 body[data-theme="friends"]{--scene-one:#0d292a;--scene-two:#17645d;--scene-three:#102d40;--scene-glow:rgba(240,209,139,.28);--sparkle:rgba(255,241,205,.9);--cream:rgba(9,42,42,.83);--forest:#f3fcf8;--forest-light:#b9e4d8;--ink:#effaf6;--muted:#c7dfd8;--gold:#f2d28e;--button:#19776c;--button-hover:#248d7f;--edge:rgba(218,241,225,.42);--rule:rgba(219,240,231,.22)}
 body[data-theme="college"]{--scene-one:#111a30;--scene-two:#3e4a6d;--scene-three:#342a2b;--scene-glow:rgba(236,196,127,.29);--sparkle:rgba(255,226,174,.9);--cream:rgba(21,30,52,.86);--forest:#fff9e9;--forest-light:#f0d28f;--ink:#f7f4ec;--muted:#d5d7df;--gold:#f4d18a;--button:#59698f;--button-hover:#6c7ca4;--edge:rgba(236,216,173,.44);--rule:rgba(235,225,203,.22)}
@@ -42,6 +43,16 @@ button:focus-visible,.text-button:focus-visible{outline-color:var(--gold)}
 .campus-window:nth-of-type(2n){animation-delay:-1.7s}
 .heart-glow{transform-box:fill-box;transform-origin:center;animation:heart-beat 3.2s ease-in-out infinite}
 .heart-spark{animation:star-glow 2.8s ease-in-out infinite alternate}
+.falling-hearts{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.falling-heart{position:absolute;top:-12vh;left:var(--heart-x);color:var(--heart-color);font-size:var(--heart-size);line-height:1;opacity:0;text-shadow:0 0 12px rgba(255,190,203,.4);animation:heart-fall var(--heart-duration) linear var(--heart-delay) infinite}
+.falling-heart:nth-child(1){--heart-x:8%;--heart-size:19px;--heart-duration:12s;--heart-delay:-4s;--heart-color:#efb9c5}
+.falling-heart:nth-child(2){--heart-x:19%;--heart-size:13px;--heart-duration:15s;--heart-delay:-11s;--heart-color:#f3d5ae}
+.falling-heart:nth-child(3){--heart-x:31%;--heart-size:22px;--heart-duration:17s;--heart-delay:-7s;--heart-color:#d88da1}
+.falling-heart:nth-child(4){--heart-x:44%;--heart-size:15px;--heart-duration:13s;--heart-delay:-2s;--heart-color:#efb9c5}
+.falling-heart:nth-child(5){--heart-x:57%;--heart-size:20px;--heart-duration:16s;--heart-delay:-13s;--heart-color:#f3d5ae}
+.falling-heart:nth-child(6){--heart-x:69%;--heart-size:14px;--heart-duration:14s;--heart-delay:-8s;--heart-color:#d88da1}
+.falling-heart:nth-child(7){--heart-x:82%;--heart-size:21px;--heart-duration:18s;--heart-delay:-5s;--heart-color:#efb9c5}
+.falling-heart:nth-child(8){--heart-x:94%;--heart-size:16px;--heart-duration:15s;--heart-delay:-12s;--heart-color:#f3d5ae}
 @keyframes aurora-drift{from{background-position:center,center,0% 50%}to{background-position:center,center,100% 50%}}
 @keyframes snow-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(4%,5%,0)}}
 @keyframes tree-sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.7deg)}}
@@ -49,5 +60,6 @@ button:focus-visible,.text-button:focus-visible{outline-color:var(--gold)}
 @keyframes light-twinkle{0%,100%{opacity:.55}50%{opacity:1;filter:drop-shadow(0 0 5px currentColor)}}
 @keyframes window-glow{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 4px #f0d28f)}}
 @keyframes heart-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes heart-fall{0%{transform:translate3d(0,-10vh,0) rotate(-18deg);opacity:0}12%{opacity:.75}88%{opacity:.65}100%{transform:translate3d(36px,115vh,0) rotate(32deg);opacity:0}}
 @media(max-width:480px){.card{border-radius:22px}.scene-art{height:72px}.scene-art--tree{height:150px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
